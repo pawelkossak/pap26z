@@ -17,7 +17,7 @@
 
 * Ksenia Ostrowska
     - student number: 343049
-    - mail: 
+    - mail: 01206490@pw.edu.pl
 
 ## Topic of the project
 
