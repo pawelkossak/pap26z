@@ -12,8 +12,8 @@
     - mail:
 
 * Kinga Kosińska
-    - student number: 
-    - mail:
+    - student number: 343025
+    - mail: 01206466@pw.edu.pl
 
 * Ksenia Ostrowska
     - student number: 343049
