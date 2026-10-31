@@ -23,12 +23,12 @@
 Smart Meal Planner - An application for scheduling daily meals, featuring a customizable database for ingredients, dishes, and personal recipes.
 
 ## Decription of architecture, technology and functionality
-####Architecture and Technologies
+#### Architecture and Technologies
 * Frontend: React (communicating via REST API)
 * Backend: Java with Spring Boot
 * Database: SQL
 
-####Planned Functionalities
+#### Planned Functionalities
 * User authentication
 * Adding custom ingredients and recipes
 * Recipe database
