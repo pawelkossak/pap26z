@@ -5,5 +5,8 @@ CREATE TABLE users (
     password_hash VARCHAR2(100)   NOT NULL,
     role          VARCHAR2(20)    DEFAULT 'USER' NOT NULL,
     created_at    TIMESTAMP       DEFAULT SYSTIMESTAMP NOT NULL,
-    updated_at    TIMESTAMP       DEFAULT SYSTIMESTAMP NOT NULL
+    updated_at    TIMESTAMP       DEFAULT SYSTIMESTAMP NOT NULL,
+
+    CONSTRAINT uq_users_email UNIQUE (email),
+    CONSTRAINT uq_users_username UNIQUE (username)
 );
