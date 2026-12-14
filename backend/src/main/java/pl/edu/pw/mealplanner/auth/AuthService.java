@@ -18,12 +18,11 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    String email = request.email().trim().toLowerCase();
-    String username = request.username().trim().toLowerCase();
-
 
     @Transactional
     public UserResponse register(RegisterRequest request) {
+        String email = request.email().trim().toLowerCase();
+        String username = request.username().trim().toLowerCase();
         if (userRepository.existsByEmail(email)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email is already taken");
         }
