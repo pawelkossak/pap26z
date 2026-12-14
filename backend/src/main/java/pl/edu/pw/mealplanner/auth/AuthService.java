@@ -1,6 +1,6 @@
 package pl.edu.pw.mealplanner.auth;
 
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -20,19 +20,24 @@ public class AuthService {
 
     @Transactional
     public UserResponse register(RegisterRequest request) {
-        if (userRepository.existsByEmail(request.email())) {
+        if (userRepository.existsByEmail(request.email().trim().toLowerCase())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email is already taken");
         }
-        if (userRepository.existsByUsername(request.username())) {
+        if (userRepository.existsByUsername(request.username().trim().toLowerCase())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Username is already taken");
         }
 
         User user = new User();
-        user.setEmail(request.email());
-        user.setUsername(request.username());
+        user.setEmail(request.email().trim().toLowerCase());
+        user.setUsername(request.username().trim().toLowerCase());
         user.setPasswordHash(passwordEncoder.encode(request.password()));
 
-        return UserResponse.from(userRepository.save(user));
+        try {
+            User saved = userRepository.saveAndFlush(user);
+            return UserResponse.from(saved);
+        } catch (Exception e) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email or username is already taken");
+        }
     }
 
 }
