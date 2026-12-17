@@ -1,5 +1,4 @@
 package pl.edu.pw.mealplanner.ingredient.dto;
-
 import pl.edu.pw.mealplanner.ingredient.Unit;
 
 public record UnitResponse(Long id, String name, String abbreviation) {
