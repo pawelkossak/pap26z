@@ -232,3 +232,76 @@
         height: clamp(60px, calc(20dvh - 48px), 110px);
     }
 }
+
+/* Lista posiłków w komórce */
+
+.meal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+/* Karta pojedynczego posiłku */
+
+.meal-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    background-color: #293d34;
+    border: 1px solid #3c574a;
+    border-left: 3px solid #83b69a;
+    border-radius: 7px;
+
+    padding: 0.6rem;
+
+    transition: background-color 0.2s;
+}
+
+.meal-card:hover {
+    background-color: #354f42;
+}
+
+/* Nazwa przepisu */
+
+.meal-card-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #eef5f1;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
+
+/* Liczba porcji */
+
+.meal-card-portions {
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: #b1cdbd;
+}
+
+/* Mniejsze ekrany */
+
+@media (max-height: 850px) {
+
+    .calendar-table tbody td {
+        padding: 0.3rem;
+    }
+
+    .meal-card {
+        padding: 0.4rem;
+        gap: 0.15rem;
+    }
+
+    .meal-card-name {
+        font-size: 0.8rem;
+    }
+
+    .meal-card-portions {
+        font-size: 0.7rem;
+    }
+
+    .meal-list {
+        gap: 0.25rem;
+    }
+}

@@ -1,13 +1,6 @@
 import { useState } from 'react'
+import { demoPlan } from './demoPlan'
 import './CalendarPage.css'
-
-const mealTypes = [
-    'Breakfast',
-    'Second breakfast',
-    'Lunch',
-    'Afternoon snack',
-    'Dinner'
-]
 
 // Wyznaczenie poniedziałku danego tygodnia
 function getMonday(date) {
@@ -30,7 +23,7 @@ function addDays(date, days) {
     return result
 }
 
-// Formatowanie daty
+// Formatowanie daty do wyświetlenia
 function formatDate(date) {
     return date.toLocaleDateString('en-GB', {
         day: 'numeric',
@@ -39,13 +32,36 @@ function formatDate(date) {
     })
 }
 
+// Format daty zgodny z backendem
+function formatApiDate(date) {
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+
+    return `${year}-${month}-${day}`
+}
+
 // Sprawdzenie, czy data jest dzisiejsza
 function isToday(date) {
-    const today = new Date()
+    return formatApiDate(date) === formatApiDate(new Date())
+}
 
-    return date.getDate() === today.getDate()
-        && date.getMonth() === today.getMonth()
-        && date.getFullYear() === today.getFullYear()
+// Karta pojedynczego posiłku
+function MealCard({ meal }) {
+    return (
+        <div className="meal-card">
+
+            <div className="meal-card-name">
+                {meal.recipeName}
+            </div>
+
+            <div className="meal-card-portions">
+                {meal.portions}
+                {meal.portions === 1 ? ' portion' : ' portions'}
+            </div>
+
+        </div>
+    )
 }
 
 export default function CalendarPage() {
@@ -60,6 +76,20 @@ export default function CalendarPage() {
         { length: 7 },
         (_, index) => addDays(weekStart, index)
     )
+
+    // Tymczasowe dane testowe
+    const mealTypes = demoPlan.mealTypes
+    const entries = demoPlan.entries
+
+    // Pobieranie posiłków dla konkretnej komórki
+    function getMealsForCell(date, mealTypeId) {
+        const formattedDate = formatApiDate(date)
+
+        return entries.filter(entry =>
+            entry.planDate === formattedDate &&
+            entry.mealTypeId === mealTypeId
+        )
+    }
 
     function previousWeek() {
         setWeekStart(current => addDays(current, -7))
@@ -134,10 +164,10 @@ export default function CalendarPage() {
 
                     <tbody>
                         {mealTypes.map(mealType => (
-                            <tr key={mealType}>
+                            <tr key={mealType.id}>
 
                                 <th scope="row">
-                                    {mealType}
+                                    {mealType.name}
                                 </th>
 
                                 {weekDays.map(day => (
@@ -145,6 +175,17 @@ export default function CalendarPage() {
                                         key={day.getTime()}
                                         className={isToday(day) ? 'current-day' : ''}
                                     >
+                                        <div className="meal-list">
+
+                                            {getMealsForCell(day, mealType.id)
+                                                .map(meal => (
+                                                    <MealCard
+                                                        key={meal.id}
+                                                        meal={meal}
+                                                    />
+                                                ))}
+
+                                        </div>
                                     </td>
                                 ))}
 
