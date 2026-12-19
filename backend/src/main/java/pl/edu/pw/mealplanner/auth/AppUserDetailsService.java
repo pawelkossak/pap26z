@@ -20,7 +20,7 @@ public class AppUserDetailsService implements UserDetailsService {
 
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getEmail())
-                .password(user.getEmail())
+                .password(user.getPasswordHash())
                 .roles(user.getRole())
                 .build();
     }
