@@ -1,0 +1,234 @@
+/* Główny kontener kalendarza */
+
+.main-content:has(.calendar-page) {
+    min-width: 0;
+}
+
+.calendar-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    width: 100%;
+}
+
+/* Nawigacja tygodniowa */
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.calendar-navigation h2 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    text-align: center;
+}
+
+.calendar-navigation button {
+    background-color: #1a211e;
+    color: #e6ece9;
+    border: 1px solid #35443d;
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.calendar-navigation button:hover {
+    background-color: #35483f;
+}
+
+.calendar-navigation button:last-child {
+    margin-left: auto;
+    background-color: #4f665b;
+    font-size: 0.95rem;
+    font-weight: 400;
+    padding: 0.7rem 1.5rem;
+}
+
+.calendar-navigation button:last-child:hover {
+    background-color: #627f70;
+}
+
+/* Kontener tabeli */
+
+.calendar-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #35443d;
+    border-radius: 14px;
+    background-color: #151b18;
+}
+
+/* Tabela kalendarza */
+
+.calendar-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+/* Obramowanie komórek */
+
+.calendar-table th,
+.calendar-table td {
+    border-right: 1px solid #35443d;
+    border-bottom: 1px solid #35443d;
+}
+
+.calendar-table tr > :last-child {
+    border-right: none;
+}
+
+.calendar-table tbody tr:last-child > * {
+    border-bottom: none;
+}
+
+/* Nagłówki dni tygodnia */
+
+.calendar-table thead th {
+    background-color: #1a211e;
+    padding: 1rem 0.3rem;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #a3b8ad;
+}
+
+.calendar-table thead th:first-child {
+    width: 140px;
+}
+
+/* Numery dni */
+
+.calendar-table thead th div:last-child {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #e6ece9;
+    margin-top: 0.4rem;
+}
+
+/* Nazwy rodzajów posiłków */
+
+.calendar-table tbody th {
+    background-color: #1a211e;
+    color: #e6ece9;
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-align: left;
+    padding: 1rem;
+}
+
+/* Komórki na posiłki */
+
+.calendar-table tbody td {
+    height: 110px;
+    padding: 0.5rem;
+    vertical-align: top;
+    background-color: #131815;
+    transition: background-color 0.15s;
+}
+
+.calendar-table tbody td:hover {
+    background-color: #202b25;
+}
+
+/* Wyróżnienie aktualnego dnia */
+
+.calendar-table thead th.current-day {
+    background-color: #4f665b;
+    color: #ffffff;
+}
+
+.calendar-table thead th.current-day div:last-child {
+    color: #ffffff;
+}
+
+.calendar-table tbody td.current-day {
+    background-color: #1c2922;
+}
+
+.calendar-table tbody td.current-day:hover {
+    background-color: #293d32;
+}
+
+/* Mniejsze ekrany */
+
+@media (max-width: 1100px) {
+
+    .calendar-table thead th:first-child {
+        width: 110px;
+    }
+
+    .calendar-table tbody th {
+        padding: 0.6rem;
+        font-size: 0.85rem;
+    }
+
+    .calendar-table tbody td {
+        height: 95px;
+    }
+
+    .calendar-navigation h2 {
+        font-size: 1.1rem;
+    }
+
+    .calendar-navigation {
+        gap: 0.6rem;
+    }
+}
+
+/* Dostosowanie kalendarza do wysokości ekranu */
+
+.calendar-table tbody td {
+    height: clamp(60px, calc(20dvh - 60px), 130px);
+}
+
+@media (max-height: 850px) {
+
+    .main-content:has(.calendar-page) {
+        padding: 1.2rem 2rem;
+    }
+
+    .calendar-page {
+        gap: 1rem;
+    }
+
+    .calendar-page h1 {
+        font-size: 1.8rem;
+    }
+
+    .calendar-navigation h2 {
+        font-size: 1.1rem;
+    }
+
+    .calendar-navigation button {
+        padding: 0.4rem 0.9rem;
+    }
+
+    .calendar-navigation button:last-child {
+        padding: 0.5rem 1.3rem;
+    }
+
+    .calendar-table thead th {
+        padding: 0.6rem 0.3rem;
+    }
+
+    .calendar-table thead th div:last-child {
+        font-size: 1.2rem;
+        margin-top: 0.2rem;
+    }
+
+    .calendar-table tbody th {
+        padding: 0.6rem;
+    }
+
+    .calendar-table tbody td {
+        height: clamp(60px, calc(20dvh - 48px), 110px);
+    }
+}
