@@ -81,11 +81,11 @@
     border-bottom: 1px solid #35443d;
 }
 
-.calendar-table tr > :last-child {
+.calendar-table tr> :last-child {
     border-right: none;
 }
 
-.calendar-table tbody tr:last-child > * {
+.calendar-table tbody tr:last-child>* {
     border-bottom: none;
 }
 
@@ -304,4 +304,44 @@
     .meal-list {
         gap: 0.25rem;
     }
+}
+
+/* Ładowanie danych i obsługa błędów */
+
+.calendar-loading,
+.calendar-error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    padding: 2rem;
+    border-radius: 14px;
+    background-color: #1a211e;
+    border: 1px solid #35443d;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.calendar-loading {
+    color: #b1cdbd;
+}
+
+.calendar-error {
+    color: #efb3b3;
+    background-color: #291d1d;
+    border-color: #553535;
+}
+
+/* Oznaczenie trybu demonstracyjnego */
+
+.calendar-demo {
+    display: inline-block;
+    margin-left: 1rem;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    vertical-align: middle;
+    border-radius: 6px;
+    background-color: #293d34;
+    color: #b1cdbd;
 }
