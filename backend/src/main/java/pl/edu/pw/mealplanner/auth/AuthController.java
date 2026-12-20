@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import pl.edu.pw.mealplanner.auth.dto.LoginRequest;
+import pl.edu.pw.mealplanner.auth.dto.LoginResponse;
 import pl.edu.pw.mealplanner.auth.dto.RegisterRequest;
 import pl.edu.pw.mealplanner.auth.dto.UserResponse;
 
@@ -23,7 +24,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public UserResponse login(@Valid @RequestBody LoginRequest request) {
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         return authService.login(request);
     }
 

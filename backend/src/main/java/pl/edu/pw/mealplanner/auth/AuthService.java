@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import pl.edu.pw.mealplanner.auth.dto.LoginRequest;
+import pl.edu.pw.mealplanner.auth.dto.LoginResponse;
 import pl.edu.pw.mealplanner.auth.dto.RegisterRequest;
 import pl.edu.pw.mealplanner.auth.dto.UserResponse;
 import pl.edu.pw.mealplanner.user.User;
@@ -24,6 +25,7 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
 
     @Transactional
     public UserResponse register(RegisterRequest request) {
@@ -50,7 +52,7 @@ public class AuthService {
     }
 
     @Transactional(readOnly = true)
-    public UserResponse login(LoginRequest request) {
+    public LoginResponse login(LoginRequest request) {
         String email = request.email().trim().toLowerCase();
 
         Authentication authentication;
@@ -61,10 +63,11 @@ public class AuthService {
         } catch (AuthenticationException e) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password");
         }
-        return userRepository.findByEmail(authentication.getName())
-                .map(UserResponse::from)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
+
+        User user = userRepository.findByEmail(authentication.getName())
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
+
+        String token = jwtService.generateToken(user);
+        return new LoginResponse(token, "Bearer", jwtService.expiresInSeconds(), UserResponse.from(user));
     }
-
-
 }
